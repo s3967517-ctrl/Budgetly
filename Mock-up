@@ -1,0 +1,3 @@
+cd /Users/carolineclark/Desktop/AT3
+git remote add origin https://github.com/s3967517-ctrl/Budgetly.git
+git push -u origin main
