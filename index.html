@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgetly — Premium Tax Guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-name">Budgetly</div>
+          <div class="brand-tag">Source-attributed Australian tax guidance.</div>
+        </div>
+      </div>
+      <nav class="top-bar-right">
+        <a class="nav-link" href="#navigator-question">Navigator</a>
+        <a class="nav-link" href="#deduction-checker">Deductions</a>
+        <a class="nav-link" href="#hecs-calculator">HECS</a>
+      </nav>
+    </header>
+
+    <section class="hero-block">
+      <div class="hero-copy">
+        <div class="eyebrow">Luxury tax-tech for everyday Australians</div>
+        <h1>Tax guidance without the accountant bill.</h1>
+        <p>Ask tax questions in plain English and receive source-attributed guidance instantly.</p>
+        <a href="#navigator-question" class="hero-button">Start with a question</a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-title">Your tax concierge</div>
+          <p>Instant Australian deduction guidance, styled for a premium service and built to open directly in any browser.</p>
+          <div class="hero-card-stat">
+            <span>Fast</span>
+            <span>Elegant</span>
+            <span>Standalone</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <article class="feature-card">
+        <div class="feature-title">AI Tax Navigator</div>
+        <p>Ask a question about uniforms, tools, travel, income or loans and get instant Australian guidance.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-title">Expense Deduction Checker</div>
+        <p>Submit an expense and occupation, and get a quick eligibility signal for likely deductions.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-title">Savings Insight</div>
+        <p>See how much tax you could save by claiming eligible work-related expenses.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-title">Loans & HECS Guidance</div>
+        <p>Learn whether HECS, mortgage interest and repayment rules may affect your tax position.</p>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel navigator-panel">
+        <div class="panel-header">
+          <div class="panel-label">AI Tax Navigator</div>
+          <h2>Ask a work-related tax question</h2>
+        </div>
+        <div class="search-interface">
+          <div class="search-panel">
+            <div class="search-field">
+              <span class="search-icon">⌕</span>
+              <input id="navigator-question" type="text" placeholder="Can I claim my safety boots?" autocomplete="off" />
+            </div>
+            <button class="search-button" type="button">Ask</button>
+          </div>
+        </div>
+        <div id="navigator-response-container" class="response-box">
+          <div class="empty-state">
+            <div class="empty-icon">💡</div>
+            <p>Ask a tax question to begin.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel deduction-panel" id="deduction-checker">
+        <div class="panel-header">
+          <div class="panel-label">Deduction Checker</div>
+          <h2>Test an expense in seconds</h2>
+        </div>
+        <form id="deduction-form" class="deduction-form">
+          <label><span>Occupation</span><input type="text" name="occupation" placeholder="e.g. nurse" required /></label>
+          <label><span>Expense</span><input type="text" name="expense" placeholder="e.g. steel-cap boots" required /></label>
+          <label><span>Amount</span><input type="number" name="amount" step="0.01" placeholder="0.00" required /></label>
+          <label><span>Reimbursed?</span>
+            <select name="reimbursed" required>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+          <label><span>Required for work?</span>
+            <select name="required" required>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <button type="submit" class="submit-button">CHECK ELIGIBILITY</button>
+        </form>
+        <div id="deduction-result" class="result-target"></div>
+      </article>
+    </section>
+
+    <section class="extra-panels">
+      <article class="panel mini-panel" id="feature-savings">
+        <div class="panel-header">
+          <div class="panel-label">Savings Insight</div>
+          <h2>Where your tax savings sit</h2>
+        </div>
+        <div class="panel-body">
+          <p>Eligible work expenses can reduce your taxable income. This tool highlights likely savings and encourages solid record keeping.</p>
+        </div>
+      </article>
+      <article class="panel mini-panel" id="feature-loans">
+        <div class="panel-header">
+          <div class="panel-label">Loans & HECS</div>
+          <h2>Know how repayments affect tax</h2>
+        </div>
+        <div class="panel-body">
+          <p>HECS, student debt and home loan interest have different tax treatment. Get fast guidance on what to watch for in your Australian tax return.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="hecs-section" id="hecs-calculator">
+      <div class="section-label">HECS & debt calculator</div>
+      <div class="hecs-grid">
+        <div class="hecs-inputs">
+          <article class="panel hecs-panel">
+            <div class="panel-header">
+              <div class="panel-label">HECS repayment</div>
+              <h2>Estimate your annual repayment</h2>
+            </div>
+            <form id="hecs-form" class="hecs-form">
+              <label><span>Debt balance</span><input type="number" name="balance" step="0.01" min="0" placeholder="e.g. 38,500" required /></label>
+              <label><span>Annual income</span><input type="number" name="income" step="100" min="0" placeholder="e.g. 72,000" required /></label>
+              <label><span>ATO interest index (%)</span><input type="number" name="interest" step="0.01" min="0" placeholder="e.g. 4.5" value="4.5" required /></label>
+              <label><span>Debt type</span>
+                <select name="debtType" required>
+                  <option value="HECS/HELP">HECS / HELP</option>
+                  <option value="FEE-HELP">FEE-HELP</option>
+                  <option value="SA-HELP">SA-HELP</option>
+                </select>
+              </label>
+              <button type="submit" class="submit-button">Calculate repayment</button>
+            </form>
+          </article>
+
+          <article class="panel hecs-panel">
+            <div class="panel-header">
+              <div class="panel-label">Loan repayment</div>
+              <h2>Estimate your monthly payment</h2>
+            </div>
+            <form id="loan-form" class="hecs-form">
+              <label><span>Loan amount</span><input type="number" name="loanBalance" step="0.01" min="0" placeholder="e.g. 150,000" required /></label>
+              <label><span>Annual interest rate (%)</span><input type="number" name="loanInterest" step="0.01" min="0" placeholder="e.g. 5.5" value="5.5" required /></label>
+              <label><span>Term (years)</span><input type="number" name="loanTerm" step="1" min="1" placeholder="e.g. 25" value="25" required /></label>
+              <button type="submit" class="submit-button">Calculate loan</button>
+            </form>
+          </article>
+        </div>
+
+        <article class="panel hecs-summary">
+          <div class="panel-header">
+            <div class="panel-label">Repayment outlook</div>
+            <h2>What your numbers mean</h2>
+          </div>
+          <div id="hecs-result" class="hecs-result">
+            <p>Enter your debt balance and income to see a projected repayment, monthly amount, and balance after one year of indexation.</p>
+          </div>
+          <div class="hecs-info">
+            <h3>Repayment insights</h3>
+            <ul>
+              <li>HECS repayments are based on your income and start only above the repayment threshold.</li>
+              <li>Loan repayments are estimated using standard principal and interest amortisation.</li>
+              <li>Paying more than the minimum can reduce your interest cost and shorten your term.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-number" id="stats-estimated">0</div>
+        <div class="stat-label">Estimated savings</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="stats-claims">0</div>
+        <div class="stat-label">Claims reviewed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="stats-deductions">0</div>
+        <div class="stat-label">Potential deductions</div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Budgetly is educational guidance only. Always confirm with the ATO or a registered tax agent before making tax decisions.</p>
+    </footer>
+  </div>
+
+  <script src="static/main.js"></script>
+</body>
+</html>
